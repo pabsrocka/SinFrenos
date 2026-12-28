@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Sin Frenos</title>
+<meta name="description" content="Doce carriles, el acelerador a fondo y ni un freno. Adelanta, esquiva y aguanta todo lo que puedas.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sin Frenos">
+<meta property="og:title" content="Sin Frenos">
+<meta property="og:description" content="Doce carriles, el acelerador a fondo y ni un freno. ¿Cuánto aguantas?">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="iconos/icono-apple.png">
+<link rel="preload" href="letra.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<canvas id="pista" aria-label="La autopista"></canvas>
+
+<header id="barra">
+  <div class="fila">
+    <p id="vel"><b>80</b><small>km/h</small></p>
+    <p id="tiempo"><b>0:00</b><i>,0</i></p>
+    <button id="btn-pausa" type="button" aria-label="Pausa y ajustes">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><rect class="marco" x="1" y="1" width="42" height="42" rx="13"/><g class="ico-pausa"><rect x="14.5" y="13" width="5" height="18" rx="1.6"/><rect x="24.5" y="13" width="5" height="18" rx="1.6"/></g><path class="ico-seguir" d="M17 13.6v16.8a1.3 1.3 0 0 0 2 1.1l12.6-8.4a1.3 1.3 0 0 0 0-2.2L19 12.5a1.3 1.3 0 0 0-2 1.1z"/></svg>
+    </button>
+  </div>
+  <div id="avance" aria-hidden="true"><i></i></div>
+</header>
+
+<div id="cuenta" aria-live="assertive"></div>
+
+<!-- Bienvenida -->
+<section id="inicio" class="capa" aria-label="Bienvenida">
+  <div class="centro">
+    <h1><!-- logo --><svg viewBox="0 0 1558 817.5" role="img" aria-label="Sin Frenos"><path d="M171 96L171 104L171 99L170 94L168 89L166 85L163 81L159 77L155 74L151 72L146 70L141 69L137 69L104 69L99 69L94 70L89 72L85 74L81 77L77 81L74 85L72 89L70 94L69 99L69 104L69 106L69 111L70 116L72 120L74 125L77 129L81 132L85 135L89 137L94 139L99 140L104 141L137 141L150 141L163 144L176 148L188 154L200 162L210 171L219 181L226 192L232 204L236 217L239 230L240 244L240 247L239 260L236 273L232 286L226 298L219 310L210 320L200 329L188 336L176 342L163 346L150 349L137 350L104 350L89 349L74 346L61 341L48 334L36 325L25 314L16 302L9 289L4 276L1 261L0 247L0 254L69 254L69 247L69 251L70 256L72 261L74 265L77 269L81 273L85 276L89 278L94 280L99 281L104 281L137 281L141 281L146 280L151 278L155 276L159 273L163 269L166 265L168 261L170 256L171 251L171 247L171 244L171 239L170 234L168 230L166 225L163 221L159 218L155 215L151 213L146 211L141 210L137 210L103 210L89 208L74 205L61 200L48 193L36 184L25 174L16 162L9 149L4 135L1 121L0 106L0 104L1 89L4 74L9 61L16 48L25 36L36 25L48 16L61 9L74 4L89 1L104 0L137 0L151 1L166 4L179 9L192 16L204 25L215 36L224 48L231 61L236 74L239 89L240 104L240 96ZM433 0L502 0L502 350L433 350ZM608 0L677 0L677 350L608 350ZM433 0L508 0L677 350L602 350ZM216 537L69 537L69 818L0 818L0 468L216 468ZM35 615L198 615L198 684L35 684ZM247 468L384 468L398 469L413 472L426 477L439 484L451 493L462 503L471 515L478 528L483 542L486 556L487 571L487 607L486 621L483 636L478 649L471 662L462 674L451 685L439 694L426 701L413 706L398 709L384 710L247 710ZM316 641L384 641L388 641L393 640L398 638L402 636L406 633L410 629L413 625L415 621L417 616L418 611L418 607L418 571L418 566L417 561L415 557L413 552L410 548L406 545L402 542L398 540L393 538L388 537L384 537L316 537ZM247 618L316 618L316 818L247 818ZM353 668L421 668L491 818L423 818ZM741 537L587 537L587 749L741 749L741 818L518 818L518 468L741 468ZM553 608L723 608L723 677L553 677ZM772 468L841 468L841 818L772 818ZM947 468L1016 468L1016 818L947 818ZM772 468L847 468L1016 818L941 818ZM1047 585L1048 568L1052 552L1058 536L1066 521L1076 508L1087 496L1101 486L1115 478L1131 472L1147 469L1164 468L1170 468L1187 469L1203 472L1219 478L1233 486L1247 496L1258 508L1268 521L1276 536L1282 552L1286 568L1287 585L1287 701L1286 717L1282 733L1276 749L1268 764L1258 777L1247 789L1233 799L1219 807L1203 813L1187 816L1170 818L1164 818L1147 816L1131 813L1115 807L1101 799L1087 789L1076 777L1066 764L1058 749L1052 733L1048 717L1047 701ZM1116 701L1116 707L1118 714L1120 720L1124 726L1128 732L1133 737L1138 741L1144 744L1150 747L1157 748L1164 749L1170 749L1177 748L1184 747L1190 744L1196 741L1201 737L1206 732L1210 726L1214 720L1216 714L1218 707L1218 701L1218 585L1218 578L1216 571L1214 565L1210 559L1206 553L1201 548L1196 544L1190 541L1184 538L1177 537L1170 537L1164 537L1157 537L1150 538L1144 541L1138 544L1133 548L1128 553L1124 559L1120 565L1118 571L1116 578L1116 585ZM1489 564L1489 571L1489 566L1488 561L1486 557L1484 552L1481 548L1477 545L1473 542L1469 540L1464 538L1459 537L1455 537L1422 537L1417 537L1412 538L1407 540L1403 542L1399 545L1395 548L1392 552L1390 557L1388 561L1387 566L1387 571L1387 574L1387 578L1388 583L1390 588L1392 592L1395 596L1399 600L1403 603L1407 605L1412 607L1417 608L1422 608L1455 608L1468 609L1481 612L1494 616L1506 622L1518 629L1528 638L1537 648L1544 660L1550 672L1554 685L1557 698L1558 712L1558 714L1557 728L1554 741L1550 754L1544 766L1537 777L1528 787L1518 796L1506 804L1494 810L1481 814L1468 817L1455 818L1422 818L1407 816L1392 813L1379 808L1366 801L1354 792L1343 782L1334 770L1327 757L1322 743L1319 729L1318 714L1318 722L1387 722L1387 714L1387 719L1388 724L1390 728L1392 733L1395 737L1399 740L1403 743L1407 745L1412 747L1417 748L1422 749L1455 749L1459 748L1464 747L1469 745L1473 743L1477 740L1481 737L1484 733L1486 728L1488 724L1489 719L1489 714L1489 712L1489 707L1488 702L1486 697L1484 693L1481 689L1477 685L1473 682L1469 680L1464 678L1459 677L1455 677L1422 677L1407 676L1392 673L1379 668L1366 661L1354 652L1343 641L1334 629L1327 616L1322 603L1319 588L1318 574L1318 571L1319 556L1322 542L1327 528L1334 515L1343 503L1354 493L1366 484L1379 477L1392 472L1407 469L1422 468L1455 468L1469 469L1484 472L1497 477L1510 484L1522 493L1533 503L1542 515L1549 528L1554 542L1557 556L1558 571L1558 564Z"/><g class="el-coche" fill="var(--tu)"><rect x="271" y="0" width="131" height="350" rx="37"/><rect x="289" y="79" width="95" height="48" rx="13" fill="#000"/><rect x="296" y="283" width="81" height="20" rx="8" fill="#000"/></g></svg><!-- /logo --></h1>
+    <p class="lema">El acelerador se ha quedado a fondo y los frenos no responden. Adelanta, esquiva y aguanta.</p>
+
+    <div class="controles">
+      <h2>Cómo se conduce</h2>
+      <div class="dos">
+        <svg class="movil" viewBox="0 0 108 178" role="img" aria-label="Un móvil con la pantalla partida en dos mitades: izquierda y derecha">
+          <defs><clipPath id="rec"><rect x="4" y="4" width="100" height="170" rx="15"/></clipPath></defs>
+          <g clip-path="url(#rec)">
+            <rect class="mitad izq" x="4" y="4" width="50" height="170"/>
+            <rect class="mitad der" x="54" y="4" width="50" height="170"/>
+            <path class="rayas" d="M29 -8V190M79 -8V190"/>
+            <path class="corte" d="M54 4V174"/>
+            <g class="cochecito"><rect x="47" y="112" width="14" height="27" rx="3.6"/><rect class="luna" x="49.2" y="118.6" width="9.6" height="4.4" rx="1.4"/></g>
+          </g>
+          <path class="flecha izq" d="M35 62H18M25 54l-8 8 8 8"/>
+          <path class="flecha der" d="M73 62h17M83 54l8 8-8 8"/>
+          <circle class="toque izq" cx="28" cy="98" r="9"/><circle class="toque der" cx="80" cy="98" r="9"/>
+          <rect class="borde" x="3" y="3" width="102" height="172" rx="16"/>
+        </svg>
+        <ul>
+          <li><b>Toca a la izquierda</b> y cambias un carril a la izquierda.</li>
+          <li><b>Toca a la derecha</b> y cambias un carril a la derecha.</li>
+          <li><b>Ojo con la mediana:</b> los tres carriles de la izquierda vienen de frente.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="mejor" id="mejor" hidden></p>
+    <div class="reto" data-reto></div>
+  </div>
+  <div class="pie">
+    <button id="btn-jugar" class="grande" type="button">JUGAR</button>
+    <p class="nota"><span id="sin-red" hidden>Listo para jugar sin conexión</span><button id="btn-instalar" type="button" hidden>Instalar en el móvil</button></p>
+  </div>
+</section>
+
+<!-- Pausa y ajustes -->
+<section id="pausa" class="capa" aria-label="Pausa" hidden>
+  <div class="centro">
+    <h2 class="titulo">EN PAUSA</h2>
+    <div class="ajustes" role="group" aria-label="Ajustes">
+      <button type="button" data-ajuste="sonido" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span>Sonido</span></button>
+      <button type="button" data-ajuste="musica" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6l10-2v11.5M9 17.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 15.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/></svg><span>Música</span></button>
+      <button type="button" data-ajuste="vibra" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5h7a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1zM4.5 8.5v7M19.5 8.5v7M2 10.5v3M22 10.5v3"/></svg><span>Vibración</span></button>
+    </div>
+    <div data-tabla></div>
+    <div class="reto" data-reto></div>
+  </div>
+  <div class="pie dos-botones">
+    <button id="btn-salir" class="hueco" type="button">SALIR</button>
+    <button id="btn-seguir" class="grande" type="button">SEGUIR</button>
+  </div>
+</section>
+
+<!-- Fin de la partida -->
+<section id="fin" class="capa" aria-label="Fin de la partida" hidden>
+  <div class="centro">
+    <p class="causa" id="causa"></p>
+    <p class="cifra" id="fin-tiempo"></p>
+    <p class="datos" id="fin-datos"></p>
+    <p class="casi" id="casi"></p>
+    <div data-tabla></div>
+    <div class="reto" data-reto></div>
+  </div>
+  <div class="pie dos-botones">
+    <button id="btn-inicio" class="hueco" type="button">INICIO</button>
+    <button id="btn-otra" class="grande" type="button">OTRA VEZ</button>
+  </div>
+</section>
+
+<!-- Mejor marca -->
+<section id="record" class="capa" aria-label="Nueva mejor marca" hidden>
+  <div class="centro">
+    <p class="enhorabuena">¡ENHORABUENA!</p>
+    <p class="mejormarca" id="rec-titulo">NUEVA MEJOR MARCA</p>
+    <p class="placa" id="rec-tiempo"></p>
+    <p class="mejora" id="rec-mejora"></p>
+    <p class="datos" id="rec-datos"></p>
+  </div>
+  <div class="pie">
+    <button id="btn-otra2" class="grande" type="button">OTRA VEZ</button>
+    <p class="nota"><button id="btn-top" type="button">Ver el top 10</button><button id="btn-compartir" type="button">Compartir</button></p>
+  </div>
+</section>
+
+<div id="girar"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="8" width="24" height="48" rx="6"/><path d="M29 50h6"/></svg><p>Pon el móvil en vertical</p></div>
+
+<noscript><p class="sin-js">Este juego necesita JavaScript. Actívalo en los ajustes del navegador.</p></noscript>
+<script src="motor.js"></script>
+<script src="sonido.js"></script>
+<script src="juego.js"></script>
+</body>
+</html>
