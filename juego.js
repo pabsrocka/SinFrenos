@@ -71,12 +71,17 @@ function pintarReto(lleva) {
 const lienzo = $('pista'), g = lienzo.getContext('2d', { alpha: false });
 let W = 0, H = 0, L = 30, x0 = 0, yc = 0, dpr = 1, S = {};
 const X = carril => x0 + (carril + 0.5) * L, Y = d => yc - d * L;
+const appIphone = navigator.standalone === true;      // abierto desde la pantalla de inicio de un iPhone
+document.documentElement.classList.toggle('app-iphone', appIphone);
 
 function ajustar() {
+  // Ahí el iPhone da la altura sin contar la franja de la hora, y quedaba ese hueco en negro por abajo.
+  const hueco = appIphone && window.innerWidth === screen.width ? screen.height - window.innerHeight : 0, falta = hueco > 0 && hueco <= 62 ? hueco : 0;
+  document.documentElement.style.setProperty('--falta', falta + 'px');
   const barra = $('barra').offsetHeight;
   dpr = Math.min(3, window.devicePixelRatio || 1);
-  W = Math.max(240, window.innerWidth); H = Math.max(320, window.innerHeight - barra);     // algunos móviles abren con tamaño cero
-  L = Math.min((W - 6) / CARRILES, H / 18.5);
+  W = Math.max(240, window.innerWidth); H = Math.max(320, window.innerHeight + falta - barra);     // algunos móviles abren con tamaño cero
+  L = Math.min((W - 6) / CARRILES, H / 18.2);
   x0 = (W - L * CARRILES) / 2; yc = H * 0.745;
   lienzo.width = Math.round(W * dpr); lienzo.height = Math.round(H * dpr);
   lienzo.style.width = W + 'px'; lienzo.style.height = H + 'px';

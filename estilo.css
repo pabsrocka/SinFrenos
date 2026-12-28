@@ -7,12 +7,15 @@
   --num: "Sin Frenos", system-ui, sans-serif;
   --texto: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --arriba: env(safe-area-inset-top, 0px); --abajo: env(safe-area-inset-bottom, 0px);
-  --ancho: 100vw; --lado: 20px;
+  --ancho: 100vw; --lado: 20px; --falta: 0px;
 }
+/* Instalado en el iPhone, el sistema difumina lo que hay bajo la hora y la batería, y ese difuminado baja
+   más que la franja que reserva: todo empieza 26 px más abajo para que no lo pise. */
+.app-iphone { --arriba: calc(env(safe-area-inset-top, 0px) + 26px); }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; overflow: hidden; background: #000; color: var(--blanco); font: 15px/1.4 var(--texto);
   overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-text-size-adjust: 100%; }
-body { position: fixed; inset: 0; touch-action: none; }
+body { position: fixed; inset: 0 0 auto; height: calc(100% + var(--falta)); touch-action: none; }
 [hidden] { display: none !important; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; }
 button:focus-visible { outline: 2px solid var(--cielo); outline-offset: 3px; }
@@ -51,8 +54,8 @@ button:focus-visible { outline: 2px solid var(--cielo); outline-offset: 3px; }
 
 /* ---------- Pantallas ---------- */
 .capa { position: absolute; z-index: 4; inset: 0; margin: 0 auto; max-width: 480px; display: flex; flex-direction: column;
-  padding: calc(var(--arriba) + 14px) var(--lado) calc(var(--abajo) + 16px); touch-action: pan-y; animation: entra .22s ease-out both; }
-.capa::before { content: ""; position: fixed; z-index: -1; inset: 0; background: rgba(0, 0, 0, .82); }
+  padding: calc(var(--arriba) + 14px) var(--lado) calc(var(--abajo) + var(--falta) + 16px); touch-action: pan-y; animation: entra .22s ease-out both; }
+.capa::before { content: ""; position: fixed; z-index: -1; inset: 0 0 calc(-1 * var(--falta)); background: rgba(0, 0, 0, .82); }
 .capa.fuera { animation: sale .22s ease-in both; pointer-events: none; }
 @keyframes entra { from { opacity: 0; } }
 @keyframes sale { to { opacity: 0; } }
@@ -156,9 +159,12 @@ tr.tuya { animation: tuya .5s ease-out .25s both; }
 @media (orientation: landscape) and (max-height: 480px) and (pointer: coarse) { #girar { display: grid; } }
 .sin-js { position: fixed; z-index: 30; inset: 0; display: grid; place-content: center; padding: 30px; background: #000; text-align: center; }
 
+@media (max-height: 700px) {
+  h1 svg { width: 176px; } .lema { font-size: 15px; } .controles { padding: 12px 14px 13px; } .controles ul { font-size: 13px; gap: 7px; } .movil { width: 78px; }
+}
 @media (max-height: 640px) {
-  .capa { padding-top: calc(var(--arriba) + 8px); padding-bottom: calc(var(--abajo) + 10px); } #pausa { padding-top: calc(var(--arriba) + 68px); }
-  h1 svg { width: 158px; } .lema { font-size: 15px; } .controles { padding: 11px 13px 12px; } .controles ul { font-size: 13px; gap: 6px; } .movil { width: 74px; }
+  .capa { padding-top: calc(var(--arriba) + 8px); padding-bottom: calc(var(--abajo) + var(--falta) + 10px); } #pausa { padding-top: calc(var(--arriba) + 68px); }
+  h1 svg { width: 158px; } .controles { padding: 11px 13px 12px; } .controles ul { font-size: 13px; gap: 6px; } .movil { width: 74px; }
   .cifra { font-size: 56px; } .titulo { font-size: 26px; } .ajustes button { height: 52px; }
   #inicio .reto, #fin .reto small, #pausa .reto small { display: none; }
 }

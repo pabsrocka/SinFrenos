@@ -8,9 +8,10 @@ const carpeta = fileURLToPath(new URL('../iconos/', import.meta.url));
 const [FONDO, TINTA] = process.argv[2] === 'blanco' ? ['#ffffff', '#000000'] : ['#000000', '#ffffff'];
 
 // Medidas sobre 512: el coche en su carril y, a cada lado, un carril vacío.
-const linea = x => [-34, 191, 416].map(y => ({ x: x - 9, y, w: 18, h: 130, r: 9, tinta: true }));
+// Dos rayas cortas por lado, con aire hasta el borde y separadas del coche para que no parezcan ruedas.
+const linea = x => [90, 308].map(y => ({ x: x - 9, y, w: 18, h: 114, r: 9, tinta: true }));
 const FORMAS = [
-  ...linea(156), ...linea(356),
+  ...linea(128), ...linea(384),
   { x: 190, y: 128, w: 132, h: 256, r: 38, tinta: true },          // carrocería
   { x: 208, y: 186, w: 96, h: 38, r: 12, tinta: false },           // luna delantera
   { x: 216, y: 334, w: 80, h: 15, r: 7, tinta: false },            // luna trasera
