@@ -10,8 +10,8 @@
   --ancho: 100vw; --lado: 20px; --falta: 0px;
 }
 /* Instalado en el iPhone, el sistema difumina lo que hay bajo la hora y la batería, y ese difuminado baja
-   más que la franja que reserva: todo empieza 26 px más abajo para que no lo pise. */
-.app-iphone { --arriba: calc(env(safe-area-inset-top, 0px) + 26px); }
+   más que la franja que reserva: todo empieza 14 px más abajo. Con 26 lo libraba entero, pero quedaba muy bajo. */
+.app-iphone { --arriba: calc(env(safe-area-inset-top, 0px) + 14px); }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; overflow: hidden; background: #000; color: var(--blanco); font: 15px/1.4 var(--texto);
   overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-text-size-adjust: 100%; }
